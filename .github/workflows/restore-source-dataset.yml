@@ -1,0 +1,30 @@
+name: Restore original plain JSON dataset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/jobs.json.gz"
+      - ".github/workflows/restore-source-dataset.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Restore byte-identical starter dataset
+        run: |
+          gzip -dc data/jobs.json.gz > data/jobs.json
+          echo "a212b8cd8ead0c729bf886e1dd2bc6fb67b24043d4f934dfaa493a997b1a6395  data/jobs.json" | sha256sum --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore original plain JSON dataset"
+            git push
+          fi
