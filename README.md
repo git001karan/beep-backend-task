@@ -1,12 +1,12 @@
 # Job Feed — Backend Track
 
-A small Python/Flask API that cleans and filters the supplied job dataset for fresher-eligible roles. The original JSON dataset is stored losslessly as gzip-compressed JSON at `data/jobs.json.gz`; `load()` also accepts ordinary JSON file paths.
+A small Python/Flask API that cleans and filters the supplied job dataset for fresher-eligible roles. The source dataset is preserved losslessly as gzip-compressed JSON at `data/jobs.json.gz`. The `load()` helper also accepts regular JSON paths.
 
 ## Run locally
 
 ```bash
 python -m pip install -r requirements.txt
-pytest -q
+PYTHONPATH=. pytest -q
 flask --app app run
 ```
 
@@ -14,7 +14,7 @@ flask --app app run
 
 - `GET /jobs` — fresher-eligible jobs by default
 - `GET /jobs?city=Pune&q=analyst` — filter by normalized city and title substring
-- `GET /jobs?fresher_only=false` — include all eligible experience levels
+- `GET /jobs?fresher_only=false` — include all experience levels
 
 Responses use `{ "count": number, "jobs": [...] }` and are sorted newest-first.
 
