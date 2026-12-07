@@ -1,13 +1,16 @@
-"""Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
-import json, re
+"""Tiny job feed for freshers. Read data/jobs.json.gz, clean it, and filter it."""
+import gzip, json, re
 from pathlib import Path
 
-DEFAULT_DATA = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
+DEFAULT_DATA = Path(__file__).resolve().parent.parent / "data" / "jobs.json.gz"
 
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
 
 def load(path=None):
-    with open(path or DEFAULT_DATA) as f:
+    """Load JSON jobs from a plain JSON file or a gzip-compressed JSON file."""
+    source = path or DEFAULT_DATA
+    opener = gzip.open if str(source).endswith(".gz") else open
+    with opener(source, "rt", encoding="utf-8") as f:
         return json.load(f)
 
 def normalize_city(city):
