@@ -1,6 +1,6 @@
 # Job Feed — Backend Track
 
-A small Python/Flask API that cleans and filters the supplied job dataset for fresher-eligible roles.
+A small Python/Flask API that cleans and filters the supplied job dataset for fresher-eligible roles. The original JSON dataset is stored losslessly as gzip-compressed JSON at `data/jobs.json.gz`; `load()` also accepts ordinary JSON file paths.
 
 ## Run locally
 
